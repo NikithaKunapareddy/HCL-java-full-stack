@@ -1,54 +1,74 @@
 # Java Full-Stack Learning
 
-This repository contains my Java practice programs and notes from learning core Java, modern Java, Git, development tools, and SQL.
+A growing collection of hands-on exercises in Java, development tools, Git, and SQL. The dated folders keep each topic's examples together.
 
-## Learning progress
+## What I'm learning
 
 ### Core Java
 
-- Java platform basics: JVM, JRE, JDK, JVM architecture, and the compile/run flow.
-- Language fundamentals: primitive and reference types, variables, constants, operators, and type casting.
-- Control flow: conditionals, `switch`, loops, `break`, and `continue`.
-- Object-oriented programming: classes, fields, methods, constructors, `this`, `super`, access modifiers, and packages.
-- Inheritance and polymorphism: interfaces, abstract classes, method overloading, and overriding.
-- Exceptions: `try`/`catch`/`finally`, `throw` and `throws`, custom exceptions, and checked versus unchecked exceptions.
-- Collections and generics: `List`, `Set`, `Map`, `Queue`, iteration, `Comparable`, `Comparator`, bounded types, and wildcards.
-- Memory and resource basics: stack and heap, garbage collection, common memory pitfalls, and try-with-resources.
+- JVM, JRE, JDK, and how Java code is compiled and run
+- Types, variables, operators, casting, conditionals, and loops
+- Classes, constructors, encapsulation, inheritance, interfaces, and polymorphism
+- Exceptions, custom exceptions, and try-with-resources
+- Collections, generics, iteration, `Comparable`, and `Comparator`
+- Stack and heap memory, garbage collection, and common memory pitfalls
 
-### Modern Java (Java 8–21)
+### Modern Java
 
-- Functional programming: lambda expressions, functional interfaces (`Predicate`, `Function`, `Consumer`, `Supplier`), and method references.
-- Streams: creating streams, intermediate and terminal operations, the `Collectors` API, and parallel-stream considerations.
-- `Optional` and the `java.time` API.
-- Concurrency: `Callable`, `Future`, and `CompletableFuture` fundamentals and asynchronous use cases.
-- Language features: records, sealed classes, text blocks, switch expressions, `var`, and pattern matching.
-- Immutable collections and modern APIs such as `List.of()`, `Map.of()`, and newer `String` methods.
+- Lambdas, functional interfaces, and method references
+- Streams, intermediate and terminal operations, and collectors
+- `Optional` and the `java.time` API
+- `Callable`, `Future`, and `CompletableFuture`
+- Records, sealed classes, text blocks, switch expressions, `var`, and pattern matching
+- Immutable collections such as `List.of()` and `Map.of()`
 
-### Git and development tools
+### Tools and workflow
 
-- Git basics: initialize or clone a repository, stage and commit changes, push and pull, `.gitignore`, and SSH setup.
-- Branching and merging, including resolving merge conflicts.
-- Maven project structure, the POM, dependencies, lifecycle, and profiles.
-- IDE debugging: breakpoints, conditional breakpoints, logpoints, stepping, watch variables, and call stacks.
+- Git commits, branches, merges, conflict resolution, `.gitignore`, and GitHub
+- Maven project structure, dependencies, lifecycle, and profiles
+- IDE debugging with breakpoints, watches, stepping, and call stacks
+- Using Copilot to explore or draft code, then checking the result for correctness and clarity
 
-### SQL and relational databases
+### SQL and databases
 
-- Tables, primary and foreign keys, relationships, and normalization (1NF–3NF).
-- CRUD operations and filtering with `WHERE`, `IN`, `BETWEEN`, and `LIKE`.
-- Practicing a MySQL food-delivery schema with customers, restaurants, menu items, orders, order items, and payments.
-- Joining related tables to inspect order details.
+- Relational tables, primary and foreign keys, relationships, and normalization
+- CRUD operations and filtering with `WHERE`, `IN`, `BETWEEN`, and `LIKE`
+- Joins, aggregate functions, `GROUP BY`, and `HAVING`
+- Constraints, views, indexes, subqueries, and transactions
 
-### AI-assisted development
+## Practice folders
 
-- Using Copilot to help draft code and debug, then reviewing generated code for correctness, clarity, and maintainability.
+- [FunctionalInterface_16-11-26](FunctionalInterface_16-11-26/): functional interfaces and attendance examples
+- [Streams_18-11-26](Streams_18-11-26/): stream operations and order examples
+- [date_19-11-26](date_19-11-26/): Java date and time practice
+- [thread_20-11-26](thread_20-11-26/): thread examples
+- [collable_25-11-26](collable_25-11-26/): callable and future exercises
+- [completable_future26-11-26](completable_future26-11-26/): `Future` and `CompletableFuture` examples
+- [comfuture_27-11-26](comfuture_27-11-26/): `CompletableFuture` examples
+- [mutableimutable_14-12-26](mutableimutable_14-12-26/): mutable and immutable collection examples
+- [sql_15-11-26](sql_15-11-26/): MySQL scripts and database diagrams
 
-## Practice examples
+## SQL practice
 
-The dated folders contain focused exercises, including functional interfaces, streams, `Callable`/`Future`, `CompletableFuture`, and mutable versus immutable collections.
+### Food delivery
 
-The SQL practice script and ER diagram are in [`sql_15-11-26/`](sql_15-11-26/):
+The [food delivery script](sql_15-11-26/food_delivery_database.sql) creates a database for customers, restaurants, menu items, orders, order items, and payments. It includes sample data, filtering examples, and a query joining customer orders to their items.
 
-- [food_delivery_database.sql](sql_15-11-26/food_delivery_database.sql)
-- [Food delivery ER diagram](sql_15-11-26/food-delivery-er-diagram.png)
+[Food delivery ER diagram](sql_15-11-26/food-delivery-er-diagram.png)
 
-The SQL script is written for MySQL and expects a fresh `food_del_db` schema. It creates and selects the database, creates the tables, inserts sample rows, and runs example queries.
+### Hospital
+
+The [hospital script](sql_15-11-26/hospital_database.sql) models departments, doctors, patients, appointments, medications, and prescriptions. It includes sample data and practice queries for CRUD, filters, joins, aggregates, views, indexes, subqueries, and transaction concepts.
+
+[Hospital ER diagram](sql_15-11-26/hospital-er-diagram.png)
+
+## Running the SQL scripts
+
+Both scripts are written for MySQL. Open and run one script at a time in MySQL Workbench. Alternatively, from Windows Command Prompt in the repository folder:
+
+```bat
+mysql -u your_username -p < sql_15-11-26/food_delivery_database.sql
+mysql -u your_username -p < sql_15-11-26/hospital_database.sql
+```
+
+Run these commands from the repository folder and replace `your_username` with your MySQL user. Each script creates and selects its own database and adds example tables and rows. Run a script once against a fresh database; it does not drop existing tables or clear existing data.
